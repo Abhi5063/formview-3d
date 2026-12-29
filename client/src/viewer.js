@@ -34,10 +34,10 @@ export function createViewer(canvas, onZoom) {
     const { clientWidth, clientHeight } = canvas
     if (!clientWidth || !clientHeight) return
     // Leave space at the bottom for the toolbar.
-    camera.setViewOffset(clientWidth, clientHeight, 0, clientHeight * 0.047, clientWidth, clientHeight)
+    camera.setViewOffset(clientWidth, clientHeight, 0, clientHeight * 0.065, clientWidth, clientHeight)
     renderer.setSize(clientWidth, clientHeight, false)
     const previous = distance
-    distance = Math.max(12.4, 10.8 / camera.aspect)
+    distance = Math.max(15.5, 13 / camera.aspect)
     controls.minDistance = distance / 3
     controls.maxDistance = distance * 3
     camera.position.sub(controls.target).multiplyScalar(distance / previous).add(controls.target)

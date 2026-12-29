@@ -40,8 +40,8 @@ function save(settings) {
 }
 
 test('a GLB is served unchanged from a unique URL', async () => {
-  const model = await readFile('client/public/camera.glb')
-  const response = await upload('camera.glb', model)
+  const model = await readFile('client/public/chair.glb')
+  const response = await upload('chair.glb', model)
   assert.equal(response.status, 201)
   const { url } = await response.json()
   assert.match(url, /^\/uploads\/[a-f0-9-]+\.glb$/)

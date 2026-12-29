@@ -1,6 +1,6 @@
 # Formview
 
-A 3D product viewer built with React, Three.js, Express, Node.js and MongoDB. Open the sample camera, upload a model of your own and save a view to revisit it later.
+A 3D product viewer built with React, Three.js, Express, Node.js and MongoDB. Open the sample chair, upload a model of your own and save a view to revisit it later.
 
 [Technical document with architecture diagram](output/pdf/Formview-Technical-Guide.pdf)
 
@@ -23,7 +23,7 @@ Without a database URI, the development server downloads a MongoDB binary on fir
 
 1. Drag to orbit, scroll or pinch to zoom, and right-drag or use the hand tool to pan. Reset the camera from the floating toolbar.
 2. Pick a background or type a hex color. Toggle wireframe to see the mesh. Try the material finishes, grid and auto-rotate.
-3. Choose **Upload model**. Use `client/public/camera.glb` for a quick test or select another self-contained GLB or glTF 2.0 file up to 25 MB.
+3. Choose **Upload model**. Use `client/public/chair.glb` for a quick test or select another self-contained GLB or glTF 2.0 file up to 25 MB.
 4. Choose **Save view**, reload the page, then choose **Saved views** and select an entry. The model, camera position and display settings return together.
 
 ## How it works
@@ -63,7 +63,7 @@ The UI also sends `finish`, `grid`, `autoRotate`, `name`, `url` and `camera`. Th
 
 ```text
 client/
-  public/        Camera GLB and app icon
+  public/        Chair GLB and app icon
   src/
     App.jsx      State and user actions
     Viewport.jsx Camera toolbar and model information
@@ -93,4 +93,4 @@ For a Node host, deploy from the repository root. Use `npm ci && npm run build` 
 
 This is a single shared workspace for an assignment. Anyone with access to the server can read the saved views and uploaded models. Use sample assets only. A public multi-user service would need authentication, access controls and storage quotas. Models must contain their own resources. Separate .bin files, external textures and compressed meshes requiring extra decoders are outside this example.
 
-The original **Retro Camera** asset uses rounded boxes for the body and concentric cylinders for the lens and dials. The markings and lens texture are embedded in the GLB.
+The single **Lounge Chair** sample combines rounded cushions, tapered legs and a wooden frame. Its fabric and wood textures are embedded in the GLB.

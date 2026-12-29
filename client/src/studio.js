@@ -7,9 +7,9 @@ function makeShadow() {
   canvas.width = canvas.height = 256
   const ctx = canvas.getContext('2d')
   const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
-  gradient.addColorStop(0, 'rgba(17, 25, 43, 0.42)')
-  gradient.addColorStop(0.45, 'rgba(17, 25, 43, 0.24)')
-  gradient.addColorStop(1, 'rgba(17, 25, 43, 0)')
+  gradient.addColorStop(0, 'rgba(38, 31, 20, 0.32)')
+  gradient.addColorStop(0.45, 'rgba(38, 31, 20, 0.20)')
+  gradient.addColorStop(1, 'rgba(38, 31, 20, 0)')
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, 256, 256)
   const material = new THREE.MeshBasicMaterial({
@@ -35,7 +35,7 @@ export function addStudio(scene, renderer) {
   room.dispose()
 
   const shadow = makeShadow()
-  const grid = new THREE.GridHelper(20, 40, 0x7a899e, 0x91a0b8)
+  const grid = new THREE.GridHelper(20, 40, 0x71937b, 0x91ac97)
   grid.material.transparent = true
   grid.material.opacity = 0.35
   grid.visible = false

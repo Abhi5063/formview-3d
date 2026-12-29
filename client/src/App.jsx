@@ -9,7 +9,7 @@ import SavedViews from './SavedViews'
 const defaults = {
   background: '#E6F3E9', finish: 'Original', grid: false, autoRotate: false, wireframe: false,
 }
-const sample = { name: 'Retro Camera.glb', url: '/camera.glb', triangles: 0 }
+const sample = { name: 'Lounge Chair.glb', url: '/chair.glb', triangles: 0 }
 
 export default function App() {
   const canvas = useRef(null)

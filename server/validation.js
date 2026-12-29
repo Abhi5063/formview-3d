@@ -30,13 +30,13 @@ export function checkModel(buffer, extension) {
 export function readSettings(body = {}) {
   const {
     background, wireframe, autoRotate = false, grid = false, finish = 'Original',
-    name = 'Retro Camera.glb', url = '/camera.glb', camera = null,
+    name = 'Lounge Chair.glb', url = '/chair.glb', camera = null,
   } = body
   if (typeof background !== 'string' || !/^#[0-9a-f]{6}$/i.test(background)) return
   if (![wireframe, autoRotate, grid].every(value => typeof value === 'boolean')) return
   if (!['Original', 'Matte', 'Metal'].includes(finish)) return
   if (typeof name !== 'string' || !name.trim() || name.length > 255) return
-  if (typeof url !== 'string' || !/^\/(camera\.glb|uploads\/[a-f0-9-]{36}\.gl(b|tf))$/.test(url)) return
+  if (typeof url !== 'string' || !/^\/(chair\.glb|uploads\/[a-f0-9-]{36}\.gl(b|tf))$/.test(url)) return
   if (camera !== null && (!Array.isArray(camera) || camera.length !== 6 || !camera.every(Number.isFinite))) return
   return { background, wireframe, autoRotate, grid, finish, name, url, camera }
 }

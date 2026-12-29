@@ -22,7 +22,7 @@ export default function Viewport({ canvas, viewer, color, model, loading, zoom, 
       <div className="model-info">
         <div><h1>{model.name.replace(/\.[^.]+$/, '')}</h1><span>{extension}</span></div>
         <p><Triangle size={14} /> {model.triangles.toLocaleString('en-US')} triangles</p>
-        {backToSample && <button disabled={loading} onClick={backToSample}>Load sample camera</button>}
+        {backToSample && <button disabled={loading} onClick={backToSample}>Load sample chair</button>}
       </div>
       <Tool label={expanded ? 'Exit fullscreen' : 'Fullscreen'} className="expand" onClick={expand}>
         {expanded ? <Minimize /> : <Expand />}
