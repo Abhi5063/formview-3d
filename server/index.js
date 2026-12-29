@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises'
-import { MongoClient } from 'mongodb'
+import { GridFSBucket, MongoClient } from 'mongodb'
 import { createApp } from './app.js'
 
 let uri = process.env.MONGODB_URI
@@ -19,12 +19,16 @@ if (!uri) {
 
 const client = new MongoClient(uri)
 await client.connect()
-const settings = client.db().collection('settings')
-await settings.createIndex({ timestamp: -1 })
+const db = client.db()
+const settings = db.collection('settings')
+const production = process.env.NODE_ENV === 'production'
+await settings.createIndex(production ? { viewer: 1, timestamp: -1 } : { timestamp: -1 })
 
-const app = createApp(settings, process.env.UPLOAD_DIR || 'uploads')
+// Render's free filesystem is temporary. Keep uploaded models in Atlas there.
+const bucket = production ? new GridFSBucket(db, { bucketName: 'models' }) : null
+const app = createApp(settings, process.env.UPLOAD_DIR || 'uploads', bucket)
 const port = Number(process.env.PORT || 4000)
-const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1'
+const host = production ? '0.0.0.0' : '127.0.0.1'
 const server = app.listen(port, host, () => console.log(`Formview API ready on port ${port}`))
 
 async function shutdown() {

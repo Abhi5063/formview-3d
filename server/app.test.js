@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MongoClient } from 'mongodb'
+import { GridFSBucket, MongoClient } from 'mongodb'
 import { MongoMemoryServer } from 'mongodb-memory-server-core'
 import { createApp } from './app.js'
 
@@ -84,4 +84,34 @@ test('MongoDB returns the latest settings first with a server timestamp', async 
 test('rejects invalid colors and types', async () => {
   assert.equal((await save({ background: 'red', wireframe: true })).status, 400)
   assert.equal((await save({ background: '#aa55ff', wireframe: 'yes' })).status, 400)
+})
+
+test('hosted uploads stream from GridFS and visitors have separate histories', async t => {
+  const bucket = new GridFSBucket(client.db(), { bucketName: 'models' })
+  const hosted = createApp(client.db().collection('settings'), null, bucket).listen(0, '127.0.0.1')
+  t.after(() => hosted.close())
+  await new Promise(resolve => hosted.once('listening', resolve))
+  const origin = 'http://127.0.0.1:' + hosted.address().port
+  const model = await readFile('client/public/chair.glb')
+  const form = new FormData()
+  form.append('model', new Blob([model]), 'chair.glb')
+  const uploaded = await fetch(origin + '/api/models', { method: 'POST', body: form })
+  assert.equal(uploaded.status, 201)
+  const { url } = await uploaded.json()
+  const file = await fetch(origin + url)
+  assert.equal(file.headers.get('content-type'), 'model/gltf-binary')
+  assert.deepEqual(Buffer.from(await file.arrayBuffer()), model)
+  assert.equal((await fetch(origin + '/uploads/missing.glb')).status, 404)
+
+  const endpoint = origin + '/api/settings'
+  const saved = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, background: '#E6F3E9', wireframe: false }),
+  })
+  assert.equal(saved.status, 201)
+  const cookie = saved.headers.get('set-cookie').split(';')[0]
+  const history = await fetch(endpoint, { headers: { cookie } })
+  assert.deepEqual(await history.json(), [await saved.json()])
+  assert.deepEqual(await (await fetch(endpoint)).json(), [])
 })
